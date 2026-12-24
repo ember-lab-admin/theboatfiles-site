@@ -41,7 +41,11 @@ h1{font-weight:500;font-size:clamp(2.9rem,6.6vw,6.6rem);line-height:.98;letter-s
 .lines{font-size:clamp(1.6rem,2.35vw,2.5rem);line-height:1.2;margin-top:clamp(12px,1.2vw,20px)}
 footer{font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif;color:var(--white);padding:clamp(18px,2.8vw,48px) clamp(22px,5.6vw,96px)}
 footer p{font-weight:500;font-size:clamp(1.15rem,1.5vw,1.55rem);line-height:1.4;max-width:29em}
-footer .credit{font-size:1rem;margin-top:1em}
+/* xAI's terms ask for this credit; it shows only while the Miami picture does */
+footer{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.5em 2em}
+footer .credit{font-size:.8125rem;font-weight:400;opacity:.85;margin-left:auto;animation:credit 28s linear infinite}
+@keyframes credit{0%,19.6%{opacity:.85}22%,97%{opacity:0}100%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){footer .credit{animation:none}}
 a{display:inline-block;color:inherit;font-weight:700;font-size:clamp(1.5rem,2.1vw,2.1rem);line-height:1.2;padding:.45em 0 .1em;text-decoration-thickness:2px;text-underline-offset:.22em}
 a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
@@ -54,7 +58,7 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </main>
 <footer>
 <p>Coming soon: accident history, recalls and Coast Guard records in one report, so buying your next boat is safer and easier.</p>
-<p class="credit">Miami picture created with Grok</p>
+<p class="credit">Created with Grok</p>
 </footer>
 </body>
 </html>
