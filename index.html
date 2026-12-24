@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Boat Files</title>
+<meta name="description" content="Know the boat. Know the history. Set sail with confidence. Boat history reports, coming soon.">
+<meta name="theme-color" content="#a9c3d6">
+<link rel="canonical" href="https://theboatfiles.com/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Boat Files">
+<meta property="og:title" content="The Boat Files">
+<meta property="og:description" content="Know the boat. Know the history. Set sail with confidence. Boat history reports, coming soon.">
+<meta property="og:url" content="https://theboatfiles.com/">
+<meta property="og:image" content="https://theboatfiles.com/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="BodoniModa.woff2" crossorigin>
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(BodoniModa.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(AtkinsonHyperlegibleNext.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--navy:#0c2a3e;--white:#fff}
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;color:var(--navy);background:#8fb4c6;display:flex;flex-direction:column}
+.views{position:fixed;inset:0;z-index:-1}
+.views img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 100%}
+.views::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(5,36,54,.72))}
+/* tall screens: aim each picture at its boat */
+@media (max-aspect-ratio:4/5){.views .v1{object-position:50% 50%}.views .v2{object-position:82% 100%}.views .v3{object-position:84% 100%}.views .v4{object-position:75% 100%}}
+/* 28 s loop: each view holds 5.5 s, then a 1.5 s fade; a view hides only once the next one covers it */
+.v2,.v3,.v4{opacity:0;animation:v2 28s linear infinite}.v3{animation-name:v3}.v4{animation-name:v4}
+@keyframes v2{0%,19.6%{opacity:0}25%,50%{opacity:1}52%,100%{opacity:0}}
+@keyframes v3{0%,44.6%{opacity:0}50%,75%{opacity:1}77%,100%{opacity:0}}
+@keyframes v4{0%,69.6%{opacity:0}75%,94.6%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.v2,.v3,.v4{animation:none}}
+main{padding:clamp(28px,5.2vw,84px) clamp(22px,5.6vw,96px);flex:1}
+h1{font-weight:500;font-size:clamp(2.9rem,6.6vw,6.6rem);line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+.lines{font-size:clamp(1.6rem,2.35vw,2.5rem);line-height:1.2;margin-top:clamp(12px,1.2vw,20px)}
+footer{font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif;color:var(--white);padding:clamp(18px,2.8vw,48px) clamp(22px,5.6vw,96px)}
+footer p{font-weight:500;font-size:clamp(1.15rem,1.5vw,1.55rem);line-height:1.4;max-width:29em}
+a{display:inline-block;color:inherit;font-weight:700;font-size:clamp(1.5rem,2.1vw,2.1rem);line-height:1.2;padding:.45em 0 .1em;text-decoration-thickness:2px;text-underline-offset:.22em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="views"><picture><source media="(max-aspect-ratio:4/5)" srcset="miami-tall.webp"><img class="v1" src="miami.webp" fetchpriority="high" alt="A white motor yacht on calm turquoise water, with a palm-lined beach and a city skyline behind it"></picture><img class="v2" src="harbor.webp" alt=""><img class="v3" src="peaks.webp" alt=""><img class="v4" src="cliffs.webp" alt=""></div>
+<main>
+<h1>The Boat Files</h1>
+<p class="lines">Know the boat.<br>Know the history.<br>Set sail with confidence.</p>
+</main>
+<footer>
+<p>Coming soon: accident history, recalls and Coast Guard records in one report, so buying your next boat is safer and easier.</p>
+</footer>
+</body>
+</html>
