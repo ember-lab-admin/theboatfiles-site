@@ -30,7 +30,7 @@ body{min-height:100svh;font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight
 .views img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 100%}
 .views::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(5,36,54,.72))}
 /* tall screens: aim each picture at its boat */
-@media (max-aspect-ratio:4/5){.views .v1{object-position:50% 50%}.views .v2{object-position:82% 100%}.views .v3{object-position:84% 100%}.views .v4{object-position:75% 100%}}
+@media (max-aspect-ratio:4/5){.views .v1{object-position:82% 100%}.views .v2{object-position:84% 100%}.views .v3{object-position:75% 100%}.views .v4{object-position:50% 50%}}
 /* 28 s loop: each view holds 5.5 s, then a 1.5 s fade; a view hides only once the next one covers it */
 .v2,.v3,.v4{opacity:0;animation:v2 28s linear infinite}.v3{animation-name:v3}.v4{animation-name:v4}
 @keyframes v2{0%,19.6%{opacity:0}25%,50%{opacity:1}52%,100%{opacity:0}}
@@ -42,17 +42,16 @@ h1{font-weight:500;font-size:clamp(2.9rem,6.6vw,6.6rem);line-height:.98;letter-s
 .lines{font-size:clamp(1.6rem,2.35vw,2.5rem);line-height:1.2;margin-top:clamp(12px,1.2vw,20px)}
 footer{font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif;color:var(--white);padding:clamp(18px,2.8vw,48px) clamp(22px,5.6vw,96px)}
 footer p{font-weight:500;font-size:clamp(1.15rem,1.5vw,1.55rem);line-height:1.4;max-width:29em}
-/* xAI's terms ask for this credit; it shows only while the Miami picture does */
 footer{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.5em 2em}
-footer .credit{font-size:.8125rem;font-weight:400;opacity:.85;margin-left:auto;animation:credit 28s linear infinite}
-@keyframes credit{0%,19.6%{opacity:.85}22%,97%{opacity:0}100%{opacity:.85}}
-@media (prefers-reduced-motion:reduce){footer .credit{animation:none}}
+/* xAI's terms ask for this credit; it sits in the Miami picture's sky and fades in and out with it (v4) */
+footer .credit{position:absolute;top:clamp(8px,1.4vw,22px);right:clamp(22px,2.4vw,40px);font-size:.8125rem;font-weight:500;color:#24527a;opacity:0;animation:v4 28s linear infinite}
+@media (prefers-reduced-motion:reduce){footer .credit{display:none}}
 a{display:inline-block;color:inherit;font-weight:700;font-size:clamp(1.5rem,2.1vw,2.1rem);line-height:1.2;padding:.45em 0 .1em;text-decoration-thickness:2px;text-underline-offset:.22em}
 a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="views"><picture><source media="(max-aspect-ratio:4/5)" srcset="miami-tall.webp"><img class="v1" src="miami.webp" fetchpriority="high" alt="A white motor yacht on calm turquoise water, with a palm-lined beach and a city skyline behind it"></picture><img class="v2" src="harbor.webp" alt=""><img class="v3" src="peaks.webp" alt=""><img class="v4" src="cliffs.webp" alt=""></div>
+<div class="views"><img class="v1" src="harbor.webp" fetchpriority="high" alt="A classic motor yacht on calm blue water, in front of a small harbor village of pastel houses on a green hillside"><img class="v2" src="peaks.webp" alt=""><img class="v3" src="cliffs.webp" alt=""><picture><source media="(max-aspect-ratio:4/5)" srcset="miami-tall.webp"><img class="v4" src="miami.webp" alt=""></picture></div>
 <main>
 <h1>The Boat Files</h1>
 <p class="lines">Know the boat.<br>Know the history.<br>Set sail with confidence.</p>
