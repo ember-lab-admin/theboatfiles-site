@@ -23,12 +23,15 @@
 <style>
 @font-face{font-family:"Bodoni Moda";src:url(BodoniModa.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(AtkinsonHyperlegibleNext.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{--navy:#0c2a3e;--white:#fff}
+/* names and values from The Boat Files design system; --credit is this page's own, close to the Miami sky on purpose */
+:root{--on-yellow:#0c2a3e;--on-navy:#fff;--picture-sky:#bdcede;--picture-water:#0b3247;--picture-shade:rgba(5,36,54,.78);--credit:#24527a;
+--space-1:4px;--space-2:8px;--space-2-5:12px;--space-3-5:20px;--space-4:24px;--space-5:40px;--space-6:64px;--space-7:96px;
+--font-display:"Bodoni Moda",Didot,Georgia,serif;--font-text:"Atkinson Hyperlegible Next",Verdana,sans-serif}
 *{box-sizing:border-box;margin:0}
-body{min-height:100svh;font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;color:var(--navy);background:#8fb4c6;display:flex;flex-direction:column}
+body{min-height:100svh;font-family:var(--font-display);font-weight:500;color:var(--on-yellow);background:linear-gradient(var(--picture-sky) 50%,var(--picture-water) 50%);display:flex;flex-direction:column}
 .views{position:fixed;inset:0;z-index:-1}
 .views img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 100%}
-.views::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(5,36,54,.72))}
+.views::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--picture-shade))}
 /* tall screens: aim each picture at its boat */
 @media (max-aspect-ratio:4/5){.views .v1{object-position:82% 100%}.views .v2{object-position:84% 100%}.views .v3{object-position:75% 100%}.views .v4{object-position:50% 50%}}
 /* 28 s loop: each view holds 5.5 s, then a 1.5 s fade; a view hides only once the next one covers it */
@@ -37,16 +40,16 @@ body{min-height:100svh;font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight
 @keyframes v3{0%,44.6%{opacity:0}50%,75%{opacity:1}77%,100%{opacity:0}}
 @keyframes v4{0%,69.6%{opacity:0}75%,94.6%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.v2,.v3,.v4{animation:none}}
-main{padding:clamp(28px,5.2vw,84px) clamp(22px,5.6vw,96px);flex:1}
-h1{font-weight:500;font-size:clamp(2.9rem,6.6vw,6.6rem);line-height:.98;letter-spacing:-.015em;text-wrap:balance}
-.lines{font-size:clamp(1.6rem,2.35vw,2.5rem);line-height:1.2;margin-top:clamp(12px,1.2vw,20px)}
-footer{font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif;color:var(--white);padding:clamp(18px,2.8vw,48px) clamp(22px,5.6vw,96px)}
+main{padding:clamp(var(--space-5),5.2vw,var(--space-6)) clamp(var(--space-3-5),5.6vw,var(--space-7));flex:1}
+h1{font-weight:500;font-size:clamp(2.9rem,6.6vw,5rem);line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+.lines{font-size:clamp(1.6rem,2.35vw,2.5rem);line-height:1.2;margin-top:clamp(var(--space-2-5),1.2vw,var(--space-3-5))}
+footer{font-family:var(--font-text);color:var(--on-navy);padding:clamp(var(--space-3-5),2.8vw,var(--space-5)) clamp(var(--space-3-5),5.6vw,var(--space-7))}
 footer p{font-weight:500;font-size:clamp(1.15rem,1.5vw,1.55rem);line-height:1.4;max-width:29em}
-footer{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.5em 2em}
+footer{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-2) var(--space-5)}
 /* xAI's terms ask for this credit; it sits in the Miami picture's sky and fades in and out with it (v4) */
-footer .credit{position:absolute;top:clamp(8px,1.4vw,22px);right:clamp(22px,2.4vw,40px);font-size:.8125rem;font-weight:500;color:#24527a;opacity:0;animation:v4 28s linear infinite}
+footer .credit{position:absolute;top:clamp(var(--space-2),1.4vw,var(--space-4));right:clamp(var(--space-3-5),5.6vw,var(--space-7));font-size:.9375rem;font-weight:500;color:var(--credit);opacity:0;animation:v4 28s linear infinite}
 @media (prefers-reduced-motion:reduce){footer .credit{display:none}}
-a{display:inline-block;color:inherit;font-weight:700;font-size:clamp(1.5rem,2.1vw,2.1rem);line-height:1.2;padding:.45em 0 .1em;text-decoration-thickness:2px;text-underline-offset:.22em}
+a{display:inline-block;color:inherit;font-weight:700;font-size:clamp(1.5rem,2.1vw,2.1rem);line-height:1.2;padding:var(--space-2-5) 0 var(--space-1);text-decoration-thickness:2px;text-underline-offset:.22em}
 a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
 </head>
