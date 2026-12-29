@@ -23,38 +23,40 @@
 <style>
 @font-face{font-family:"Bodoni Moda";src:url(BodoniModa.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(AtkinsonHyperlegibleNext.woff2) format("woff2");font-weight:200 800;font-display:swap}
-/* names and values from The Boat Files design system; --credit is this page's own, close to the Miami sky on purpose */
-:root{--on-yellow:#0c2a3e;--on-navy:#fff;--picture-sky:#bdcede;--picture-water:#0b3247;--picture-shade:rgba(5,36,54,.78);--credit:#24527a;
+/* names and values from The Boat Files design system */
+:root{--on-yellow:#0c2a3e;--on-navy:#fff;--picture-sky:#bdcede;--picture-water:#0b3247;--picture-shade:rgba(5,36,54,.78);--picture-veil:rgba(214,226,236,.82);
 --space-1:4px;--space-2:8px;--space-2-5:12px;--space-3-5:20px;--space-4:24px;--space-5:40px;--space-6:64px;--space-7:96px;
 --font-display:"Bodoni Moda",Didot,Georgia,serif;--font-text:"Atkinson Hyperlegible Next",Verdana,sans-serif}
 *{box-sizing:border-box;margin:0}
 body{min-height:100svh;font-family:var(--font-display);font-weight:500;color:var(--on-yellow);background:linear-gradient(var(--picture-sky) 50%,var(--picture-water) 50%);display:flex;flex-direction:column}
 .views{position:fixed;inset:0;z-index:-1}
 .views img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 100%}
+/* a soft patch of sky behind the headline, so it reads on every picture */
+.views::before{content:"";position:absolute;z-index:1;inset:0 35% 40% 0;background:radial-gradient(ellipse at 22% 42%,var(--picture-veil) 0 38%,transparent 72%)}
 .views::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--picture-shade))}
 /* tall screens: aim each picture at its boat */
-@media (max-aspect-ratio:4/5){.views .v1{object-position:82% 100%}.views .v2{object-position:84% 100%}.views .v3{object-position:75% 100%}.views .v4{object-position:50% 50%}}
-/* 28 s loop: each view holds 5.5 s, then a 1.5 s fade; a view hides only once the next one covers it */
-.v2,.v3,.v4{opacity:0;animation:v2 28s linear infinite}.v3{animation-name:v3}.v4{animation-name:v4}
-@keyframes v2{0%,19.6%{opacity:0}25%,50%{opacity:1}52%,100%{opacity:0}}
-@keyframes v3{0%,44.6%{opacity:0}50%,75%{opacity:1}77%,100%{opacity:0}}
-@keyframes v4{0%,69.6%{opacity:0}75%,94.6%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.v2,.v3,.v4{animation:none}}
+@media (max-aspect-ratio:4/5){.views .v1{object-position:66% 100%}.views .v2{object-position:84% 100%}.views .v3{object-position:68% 100%}.views .v4{object-position:74% 100%}.views .v5{object-position:82% 100%}.views .v6{object-position:84% 100%}.views .v7{object-position:75% 100%}.views::before{inset:0 0 70% 0;background:linear-gradient(var(--picture-veil) 0 55%,transparent)}}
+/* 49 s loop: each view holds 7 s including its fade in; a view hides only once the next one covers it */
+.v2,.v3,.v4,.v5,.v6,.v7{opacity:0;animation:v2 49s linear infinite}.v3{animation-name:v3}.v4{animation-name:v4}.v5{animation-name:v5}.v6{animation-name:v6}.v7{animation-name:v7}
+@keyframes v2{0%,11.2%{opacity:0}14.3%,28.6%{opacity:1}30.1%,100%{opacity:0}}
+@keyframes v3{0%,25.5%{opacity:0}28.6%,42.9%{opacity:1}44.4%,100%{opacity:0}}
+@keyframes v4{0%,39.8%{opacity:0}42.9%,57.1%{opacity:1}58.6%,100%{opacity:0}}
+@keyframes v5{0%,54.1%{opacity:0}57.1%,71.4%{opacity:1}72.9%,100%{opacity:0}}
+@keyframes v6{0%,68.4%{opacity:0}71.4%,85.7%{opacity:1}87.2%,100%{opacity:0}}
+@keyframes v7{0%,82.7%{opacity:0}85.7%,96.9%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.v2,.v3,.v4,.v5,.v6,.v7{animation:none}}
 main{padding:clamp(var(--space-5),5.2vw,var(--space-6)) clamp(var(--space-3-5),5.6vw,var(--space-7));flex:1}
 h1{font-weight:500;font-size:clamp(2.9rem,6.6vw,5rem);line-height:.98;letter-spacing:-.015em;text-wrap:balance}
 .lines{font-size:clamp(1.6rem,2.35vw,2.5rem);line-height:1.2;margin-top:clamp(var(--space-2-5),1.2vw,var(--space-3-5))}
 footer{font-family:var(--font-text);color:var(--on-navy);padding:clamp(var(--space-3-5),2.8vw,var(--space-5)) clamp(var(--space-3-5),5.6vw,var(--space-7))}
 footer p{font-weight:500;font-size:clamp(1.15rem,1.5vw,1.55rem);line-height:1.4;max-width:29em}
 footer{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-2) var(--space-5)}
-/* xAI's terms ask for this credit; it sits in the Miami picture's sky and fades in and out with it (v4) */
-footer .credit{position:absolute;top:clamp(var(--space-2),1.4vw,var(--space-4));right:clamp(var(--space-3-5),5.6vw,var(--space-7));font-size:.9375rem;font-weight:500;color:var(--credit);opacity:0;animation:v4 28s linear infinite}
-@media (prefers-reduced-motion:reduce){footer .credit{display:none}}
 a{display:inline-block;color:inherit;font-weight:700;font-size:clamp(1.5rem,2.1vw,2.1rem);line-height:1.2;padding:var(--space-2-5) 0 var(--space-1);text-decoration-thickness:2px;text-underline-offset:.22em}
 a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="views"><img class="v1" src="harbor.webp" fetchpriority="high" alt="A classic motor yacht on calm blue water, in front of a small harbor village of pastel houses on a green hillside"><img class="v2" src="peaks.webp" alt=""><img class="v3" src="cliffs.webp" alt=""><picture><source media="(max-aspect-ratio:4/5)" srcset="miami-tall.webp"><img class="v4" src="miami.webp" alt=""></picture></div>
+<div class="views"><img class="v1" src="skyline.webp" fetchpriority="high" alt="A white motor yacht on calm green water in front of a South Florida skyline of pale towers and palms"><img class="v2" src="newengland.webp" alt=""><img class="v3" src="florida.webp" alt=""><picture><source media="(max-aspect-ratio:4/5)" srcset="northwest-tall.webp"><img class="v4" src="northwest.webp" alt=""></picture><img class="v5" src="harbor.webp" alt=""><img class="v6" src="peaks.webp" alt=""><img class="v7" src="cliffs.webp" alt=""></div>
 <main>
 <h1>The Boat Files</h1>
 <p class="lines">Know the boat.<br>Know the history.<br>Set sail with confidence.</p>
@@ -64,7 +66,6 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 <p>Coming soon: accident history, recalls and Coast Guard records in one report, so buying your next boat is safer and easier.</p>
 <a href="mailto:support@theboatfiles.com">support@theboatfiles.com</a>
 </div>
-<p class="credit">Created with Grok</p>
 </footer>
 </body>
 </html>
